@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: #14110f;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  color: #ede6d6;
+  overflow: hidden;
+}
+
+/* Subtle paper grain over the whole app so flat dark panels don't feel sterile */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Torn-edge frame around the game arena, built from two stacked clip-paths */
+.torn-frame {
+  clip-path: polygon(
+    0% 2%, 3% 0%, 9% 1%, 15% 0%, 22% 1%, 30% 0%, 38% 1%, 46% 0%, 54% 1%, 62% 0%,
+    70% 1%, 78% 0%, 86% 1%, 94% 0%, 100% 2%, 99% 8%, 100% 16%, 99% 24%, 100% 32%,
+    99% 40%, 100% 48%, 99% 56%, 100% 64%, 99% 72%, 100% 80%, 99% 88%, 100% 96%,
+    98% 100%, 92% 99%, 85% 100%, 78% 99%, 70% 100%, 62% 99%, 54% 100%, 46% 99%,
+    38% 100%, 30% 99%, 22% 100%, 15% 99%, 9% 100%, 3% 99%, 0% 98%, 1% 90%,
+    0% 82%, 1% 74%, 0% 66%, 1% 58%, 0% 50%, 1% 42%, 0% 34%, 1% 26%, 0% 18%,
+    1% 10%
+  );
+}
+
+.hanko-seal {
+  box-shadow: 0 0 0 2px rgba(193, 67, 45, 0.35), 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Ink-brush slice trail stroke, used as a canvas-drawn gradient reference for docs only */
+.slash-gradient-ref {
+  background: linear-gradient(90deg, #d4a343, #ede6d6);
+}
+
+@keyframes flash-red {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.bomb-flash {
+  animation: flash-red 420ms ease-out forwards;
+}
+
+@keyframes rise-fade {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+
+.combo-pop {
+  animation: rise-fade 700ms ease-out forwards;
+}
